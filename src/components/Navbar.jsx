@@ -94,7 +94,7 @@ export default function Navbar() {
               target="_blank"
               rel="noreferrer"
             >
-              GBPIET Project
+             Appnests
             </a>
           </div>
 
@@ -182,7 +182,7 @@ export default function Navbar() {
             ))}
 
             {/* Appnests Link */}
-            {/* <a
+             <a
               href="https://appnests.in"
               target="_blank"
               rel="noreferrer"
@@ -200,7 +200,7 @@ export default function Navbar() {
             >
               <span className="w-1.5 h-1.5 rounded-full bg-green-400/50 group-hover:bg-green-400 group-hover:shadow-[0_0_8px_rgba(74,222,128,0.6)] transition-all duration-300" />
               Appnests
-            </a> */}
+            </a> 
           </div>
 
           {/* Spacer */}
@@ -230,7 +230,7 @@ export default function Navbar() {
             </div>
 
             <p className="text-center text-gray-600 text-xs">
-              © 2026 Kaushik Pathak
+              © 2026 Chandan Koranga
             </p>
           </div>
         </div>
