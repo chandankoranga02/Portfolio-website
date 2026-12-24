@@ -1,12 +1,22 @@
 "use client";
 import Image from "next/image";
+import { cmsApi } from "@/modules/cms/services/cmsApi";
+
+const FALLBACK_RESUME_URL =
+  "https://drive.google.com/file/d/18uy892z2Rlr_Dqg3o1yd7Hg7nt2IAgqz/view?usp=sharing";
 
 export default function Hero() {
-  function resumehandler() {
-    window.open(
-      "https://drive.google.com/file/d/18uy892z2Rlr_Dqg3o1yd7Hg7nt2IAgqz/view?usp=sharing",
-      "_blank",
-    );
+  async function resumehandler() {
+    let url = FALLBACK_RESUME_URL;
+
+    try {
+      const resume = await cmsApi.getActiveResume();
+      if (resume?.url) url = resume.url;
+    } catch {
+      // Fallback to default resume URL when API is unavailable
+    }
+
+    window.open(url, "_blank", "noopener,noreferrer");
   }
 
   return (

@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import Link from "next/link";
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -53,28 +54,37 @@ export default function Navbar() {
         <div className="flex items-center justify-between">
 
           {/* Left — Logo Icons */}
-          <a href="#" className="group flex items-center gap-2">
+          <div className="flex items-center gap-2">
             {/* </> Code Icon */}
-            <span className="text-green-400 font-mono text-xl font-bold group-hover:text-green-300 transition-colors duration-300">
+            <a
+              href="#"
+              className="text-green-400 font-mono text-xl font-bold hover:text-green-300 transition-colors duration-300"
+            >
               &lt;/&gt;
-            </span>
+            </a>
 
             {/* Hacker Terminal Icon */}
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              className="w-6 h-6 text-green-400 group-hover:text-green-300 group-hover:drop-shadow-[0_0_6px_rgba(74,222,128,0.6)] transition-all duration-300"
+            <Link
+              href="/terminal"
+              aria-label="Open terminal"
+              className="text-green-400 hover:text-green-300 hover:drop-shadow-[0_0_6px_rgba(74,222,128,0.6)] transition-all duration-300"
             >
-              <rect x="2" y="3" width="20" height="18" rx="3" />
-              <polyline points="7 9 10 12 7 15" />
-              <line x1="13" y1="15" x2="17" y2="15" />
-            </svg>
-          </a>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="w-6 h-6"
+              >
+                <rect x="2" y="3" width="20" height="18" rx="3" />
+                <polyline points="7 9 10 12 7 15" />
+                <line x1="13" y1="15" x2="17" y2="15" />
+              </svg>
+            </Link>
+          </div>
 
           {/* Center — Nav Links (Desktop) */}
           <div className="hidden md:flex items-center gap-5 lg:gap-7 text-[15px] lg:text-[18px] font-medium">
