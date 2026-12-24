@@ -4,14 +4,14 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { ExternalLink, LogOut, Menu, Terminal, X } from "lucide-react";
-import { getStoredUser, logoutSession } from "@/lib/auth/authClient";
+import { logoutSession } from "@/lib/auth/authClient";
 import {
   CONSOLE_NAV_GROUPS,
   getActiveNavItem,
 } from "../constants/navigation";
 import ConsoleIcon from "./ConsoleIcon";
 
-function SidebarContent({ pathname, onNavigate, onLogout, userEmail }) {
+function SidebarContent({ pathname, onNavigate, onLogout }) {
   return (
     <div className="flex h-full flex-col bg-black">
       {/* Brand */}
@@ -100,16 +100,6 @@ function SidebarContent({ pathname, onNavigate, onLogout, userEmail }) {
 
       {/* Footer Actions */}
       <div className="shrink-0 space-y-2 border-t border-neutral-800/80 p-3">
-        {userEmail && (
-          <div className="rounded-xl border border-neutral-900 bg-neutral-950 px-3.5 py-2.5">
-            <p className="text-[11px] uppercase tracking-wider text-neutral-500">
-              Signed in as
-            </p>
-            <p className="truncate font-mono text-[13px] text-neutral-200">
-              {userEmail}
-            </p>
-          </div>
-        )}
         <div className="flex items-center gap-2">
           <Link
             href="/"
@@ -137,14 +127,6 @@ export default function ConsoleShell({ children }) {
   const pathname = usePathname();
   const router = useRouter();
   const [drawerOpen, setDrawerOpen] = useState(false);
-  const [userEmail, setUserEmail] = useState("");
-
-  useEffect(() => {
-    const user = getStoredUser("console");
-    if (user?.email) {
-      queueMicrotask(() => setUserEmail(user.email));
-    }
-  }, []);
 
   useEffect(() => {
     if (!drawerOpen) return;
@@ -174,7 +156,6 @@ export default function ConsoleShell({ children }) {
         <SidebarContent
           pathname={pathname}
           onLogout={handleLogout}
-          userEmail={userEmail}
         />
       </aside>
 
@@ -198,7 +179,6 @@ export default function ConsoleShell({ children }) {
           pathname={pathname}
           onNavigate={() => setDrawerOpen(false)}
           onLogout={handleLogout}
-          userEmail={userEmail}
         />
       </aside>
 

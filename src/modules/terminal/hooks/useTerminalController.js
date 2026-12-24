@@ -4,7 +4,6 @@ import { useCallback, useEffect, useReducer, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import {
   checkBackendHealth,
-  getStoredUser,
   getToken,
   loginWithRole,
 } from "@/lib/auth/authClient";
@@ -216,7 +215,6 @@ export function useTerminalController() {
       // Only reveal active environment name after the user has explicitly entered it.
       if (state.environment) {
         const hasToken = Boolean(getToken(state.environment));
-        const user = getStoredUser(state.environment);
         statusLines.push(
           createTerminalLine("output", `Environment: ${state.environment}`, {
             animate: true,
@@ -224,7 +222,7 @@ export function useTerminalController() {
           }),
           createTerminalLine(
             hasToken ? "success" : "muted",
-            `Session: ${hasToken ? `ACTIVE (${user?.email || state.environment})` : "NOT AUTHENTICATED"}`,
+            `Session: ${hasToken ? "ACTIVE" : "NOT AUTHENTICATED"}`,
             { animate: true, speedMs: 8 }
           )
         );

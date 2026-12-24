@@ -53,10 +53,9 @@ export function setSession(role, token, user) {
       window.localStorage.setItem(TOKEN_KEYS[role], token);
     }
     if (user) {
-      // Never persist passwords or sensitive secrets.
+      // Never persist passwords, emails, or sensitive secrets in browser storage.
       const safeUser = {
         id: user.id ?? user._id ?? null,
-        email: user.email ?? null,
         role: user.role ?? role,
       };
       window.localStorage.setItem(USER_KEYS[role], JSON.stringify(safeUser));
