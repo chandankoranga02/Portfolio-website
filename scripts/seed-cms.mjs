@@ -6,7 +6,7 @@ import { initialExperiences, initialProjects } from "../src/modules/cms/data/ini
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(__dirname, "..");
 const PUBLIC_DIR = path.join(ROOT_DIR, "public");
-const API_BASE = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000").replace(/\/+$/, "");
+const API_BASE = (process.env.NEXT_PUBLIC_API_URL || "https://portoflio-backend-zh7f.onrender.com").replace(/\/+$/, "");
 
 const MIME_BY_EXT = {
   ".png": "image/png",
