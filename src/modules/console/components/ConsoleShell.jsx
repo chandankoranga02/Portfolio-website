@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { ExternalLink, LogOut, Menu, Terminal, X } from "lucide-react";
@@ -11,7 +11,7 @@ import {
 } from "../constants/navigation";
 import ConsoleIcon from "./ConsoleIcon";
 
-function SidebarContent({ pathname, onNavigate, onLogout }) {
+function SidebarContent({ pathname, onNavigate }) {
   return (
     <div className="flex h-full flex-col bg-black">
       {/* Brand */}
@@ -51,7 +51,7 @@ function SidebarContent({ pathname, onNavigate, onLogout }) {
       </div>
 
       {/* Nav Groups */}
-      <nav className="flex-1 space-y-6 overflow-y-auto px-3 py-5">
+      <nav className="console-scroll flex-1 space-y-6 overflow-y-auto px-3 py-5">
         {CONSOLE_NAV_GROUPS.map((group) => (
           <div key={group.label}>
             <p className="mb-2 px-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-neutral-500">
@@ -97,28 +97,6 @@ function SidebarContent({ pathname, onNavigate, onLogout }) {
           </div>
         ))}
       </nav>
-
-      {/* Footer Actions */}
-      <div className="shrink-0 space-y-2 border-t border-neutral-800/80 p-3">
-        <div className="flex items-center gap-2">
-          <Link
-            href="/"
-            onClick={onNavigate}
-            className="flex flex-1 items-center justify-center gap-1.5 rounded-xl border border-neutral-800 bg-neutral-950 px-3 py-2.5 text-[13px] font-medium text-neutral-300 hover:border-neutral-700 hover:text-white transition"
-          >
-            <ExternalLink className="h-4 w-4" />
-            Site
-          </Link>
-          <button
-            type="button"
-            onClick={onLogout}
-            className="flex flex-1 items-center justify-center gap-1.5 rounded-xl border border-neutral-800 bg-neutral-950 px-3 py-2.5 text-[13px] font-medium text-neutral-300 hover:border-red-500/40 hover:bg-red-500/10 hover:text-red-400 transition"
-          >
-            <LogOut className="h-4 w-4" />
-            Logout
-          </button>
-        </div>
-      </div>
     </div>
   );
 }
@@ -126,7 +104,12 @@ function SidebarContent({ pathname, onNavigate, onLogout }) {
 export default function ConsoleShell({ children }) {
   const pathname = usePathname();
   const router = useRouter();
+  const mainScrollRef = useRef(null);
   const [drawerOpen, setDrawerOpen] = useState(false);
+
+  useEffect(() => {
+    mainScrollRef.current?.scrollTo({ top: 0 });
+  }, [pathname]);
 
   useEffect(() => {
     if (!drawerOpen) return;
@@ -150,13 +133,10 @@ export default function ConsoleShell({ children }) {
   };
 
   return (
-    <div className="flex min-h-screen bg-black text-neutral-100">
-      {/* Desktop Sidebar */}
-      <aside className="hidden w-[272px] shrink-0 border-r border-neutral-800/80 lg:sticky lg:top-0 lg:block lg:h-screen">
-        <SidebarContent
-          pathname={pathname}
-          onLogout={handleLogout}
-        />
+    <div className="flex h-dvh w-full overflow-hidden bg-black text-neutral-100">
+      {/* Fixed Desktop Sidebar */}
+      <aside className="hidden lg:fixed lg:inset-y-0 lg:left-0 lg:z-30 lg:block lg:w-[272px] lg:border-r lg:border-neutral-800/80 lg:bg-black">
+        <SidebarContent pathname={pathname} />
       </aside>
 
       {/* Mobile Drawer Backdrop */}
@@ -178,14 +158,13 @@ export default function ConsoleShell({ children }) {
         <SidebarContent
           pathname={pathname}
           onNavigate={() => setDrawerOpen(false)}
-          onLogout={handleLogout}
         />
       </aside>
 
-      {/* Main Content Area */}
-      <div className="flex min-w-0 flex-1 flex-col bg-neutral-950/60">
-        {/* Top Bar */}
-        <header className="sticky top-0 z-30 flex h-16 shrink-0 items-center justify-between gap-3 border-b border-neutral-800/80 bg-black/85 px-4 backdrop-blur-md sm:px-6 lg:px-8">
+      {/* Right Column (Fixed Navbar + Scrollable Center Content) */}
+      <div className="flex h-dvh min-w-0 flex-1 flex-col overflow-hidden bg-neutral-950/60 lg:pl-[272px]">
+        {/* Fixed Top Navbar */}
+        <header className="z-20 flex h-16 shrink-0 items-center justify-between gap-3 border-b border-neutral-800/80 bg-black/90 px-4 backdrop-blur-md sm:px-6 lg:px-8">
           <div className="flex items-center gap-3 min-w-0">
             <button
               type="button"
@@ -217,8 +196,19 @@ export default function ConsoleShell({ children }) {
 
           <div className="flex shrink-0 items-center gap-2">
             <Link
+              href="/"
+              title="Open site"
+              aria-label="Open site"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-neutral-800 bg-neutral-950 px-3 py-2 text-[13px] font-medium text-neutral-300 hover:border-yellow-400/50 hover:text-yellow-400 sm:px-3.5 transition"
+            >
+              <ExternalLink className="h-4 w-4" />
+              <span className="hidden sm:inline">Site</span>
+            </Link>
+            <Link
               href="/terminal"
-              className="inline-flex items-center gap-1.5 rounded-xl border border-neutral-800 bg-neutral-950 px-3.5 py-2 text-[13px] font-medium text-neutral-300 hover:border-yellow-400/50 hover:text-yellow-400 transition"
+              title="Open terminal"
+              aria-label="Open terminal"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-neutral-800 bg-neutral-950 px-3 py-2 text-[13px] font-medium text-neutral-300 hover:border-yellow-400/50 hover:text-yellow-400 sm:px-3.5 transition"
             >
               <Terminal className="h-4 w-4" />
               <span className="hidden sm:inline">Terminal</span>
@@ -226,7 +216,9 @@ export default function ConsoleShell({ children }) {
             <button
               type="button"
               onClick={handleLogout}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-neutral-800 bg-neutral-950 px-3.5 py-2 text-[13px] font-medium text-neutral-300 hover:border-red-500/40 hover:bg-red-500/10 hover:text-red-400 transition"
+              title="Logout"
+              aria-label="Logout"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-neutral-800 bg-neutral-950 px-3 py-2 text-[13px] font-medium text-neutral-300 hover:border-red-500/40 hover:bg-red-500/10 hover:text-red-400 sm:px-3.5 transition"
             >
               <LogOut className="h-4 w-4" />
               <span className="hidden sm:inline">Logout</span>
@@ -234,9 +226,14 @@ export default function ConsoleShell({ children }) {
           </div>
         </header>
 
-        {/* Page Body */}
-        <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
-          {children}
+        {/* Scrollable Center Content Only */}
+        <main
+          ref={mainScrollRef}
+          className="console-scroll flex-1 overflow-y-auto"
+        >
+          <div className="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
+            {children}
+          </div>
         </main>
       </div>
     </div>
